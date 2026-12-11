@@ -60,7 +60,11 @@
 	// UI / APARIENCIA
 	// ==========================================================================
 	"project_panel": {
-		"dock": "right"
+		"dock": "right",
+		"show_diagnostics": "all",
+		"diagnostic_badges": true,
+		"git_status": true,
+		"git_status_indicator": true
 	},
 	"outline_panel": {
 		"dock": "left"
@@ -88,8 +92,8 @@
 	"buffer_font_size": 15,
 	"theme": {
 		"mode": "dark",
-		"light": "Kyoz Light",
-		"dark": "Kyoz"
+		"light": "One Light",
+		"dark": "One Dark"
 	},
 	"icon_theme": {
 		"mode": "light",
