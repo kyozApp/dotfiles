@@ -3,6 +3,25 @@
 /.agents/
 /.gemini/
 
+# Secretos y variables de entorno
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_ed25519
+id_ed25519.*
+id_rsa
+id_rsa.*
+
 # Sistema operativo
 .DS_Store
 Thumbs.db
+desktop.ini
+
+# Editores y temporales
+*.swp
+*.swo
+*.bak
+*.tmp
+*.log
