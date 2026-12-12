@@ -63,8 +63,8 @@ sudo systemctl reset-failed
 > - **`User`**: Usuario de Linux sin privilegios root que ejecutará el proceso (`<usuario>`).
 > - **`WorkingDirectory`**: Ruta absoluta hacia la raíz de tu proyecto en el servidor (ej. `/home/<usuario>/proyectos/mi-api`).
 > - **`ExecStart`**: Ruta absoluta al binario **estable** de Node (requiere Node >= 20.6.0 para `--env-file`):
+>   - Con **`pnpm runtime` (recomendado)**: `/home/<usuario>/.local/share/pnpm/bin/node`.
 >   - Con **FNM**: `/home/<usuario>/.local/share/fnm/aliases/default/bin/node` (evita la ruta temporal `fnm_multishells`).
->   - Con **`pnpm runtime`**: `/home/<usuario>/.local/share/pnpm/bin/node`.
 > - **`SyslogIdentifier`**: Identificador único que se usará para consultar los logs en Journalctl (`journalctl -u <mi_servicio> -f`).
 
 ```ini
@@ -76,7 +76,7 @@ After=network.target
 Type=simple
 User=<usuario>
 WorkingDirectory=/home/<usuario>/proyectos/mi-api
-ExecStart=/home/<usuario>/.local/share/fnm/aliases/default/bin/node --env-file=.env dist/index.js
+ExecStart=/home/<usuario>/.local/share/pnpm/bin/node --env-file=.env dist/index.js
 Restart=always
 RestartSec=5
 Environment=NODE_ENV=production

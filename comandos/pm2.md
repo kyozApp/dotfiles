@@ -53,22 +53,22 @@ pm2 set pm2-logrotate:compress true
 > [!CAUTION]
 > El servicio de Systemd debe apuntar a una **ruta estable** de Node:
 >
-> - **Con FNM (recomendado):** usa el alias persistente `~/.local/share/fnm/aliases/default/bin` (nunca la ruta temporal `/run/user/1000/fnm_multishells/...` que devuelve `which node` en sesión, ya que desaparece tras reiniciar y falla con `status=127`).
-> - **Con `pnpm runtime`:** la ruta estable es `~/.local/share/pnpm/bin`.
+> - **Con `pnpm runtime` (recomendado):** usa la ruta fija `~/.local/share/pnpm/bin`.
+> - **Con FNM (si lo usas en lugar de `pnpm runtime`):** usa el alias persistente `~/.local/share/fnm/aliases/default/bin` (nunca la ruta temporal `/run/user/1000/fnm_multishells/...` que devuelve `which node` en sesión, ya que desaparece tras reiniciar y falla con `status=127`).
 
 ```bash
-# 1. Confirmar que el alias estable de FNM apunta a tu Node LTS activo
-ls -l ~/.local/share/fnm/aliases/default/bin/node
+# 1. Confirmar que el binario estable de Node existe en PNPM_HOME
+ls -l ~/.local/share/pnpm/bin/node
 
-# 2. Generar el servicio Systemd forzando la ruta estable de Node en el PATH
-PATH="$HOME/.local/share/fnm/aliases/default/bin:$HOME/.local/share/pnpm:$PATH" pm2 startup
+# 2. Generar el servicio Systemd forzando la ruta estable en el PATH
+PATH="$HOME/.local/share/pnpm/bin:$PATH" pm2 startup
 ```
 
 > [!IMPORTANT]
 > `pm2 startup` imprime en pantalla un comando con `sudo` que **debes copiar y ejecutar manualmente**.
 
 ```bash
-# 3. Confirmar que el servicio quedó con la ruta estable (sin fnm_multishells)
+# 3. Confirmar que el servicio quedó con la ruta estable
 grep -i "path" /etc/systemd/system/pm2-$USER.service
 
 # 4. Congelar la lista base vacía y generar el archivo de persistencia

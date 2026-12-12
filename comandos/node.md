@@ -1,59 +1,54 @@
-# 🟢 Comandos de Node.js (FNM, Node LTS y PNPM)
+# 🟢 Comandos de Node.js y PNPM 12
 
-> Referencia para instalar FNM (Fast Node Manager), Node.js LTS y PNPM según las recomendaciones oficiales de Node.js y pnpm, en Linux y Windows, y mantenerlos actualizados.
+> Referencia para instalar y mantener actualizados PNPM 12 y Node.js LTS: usando **`pnpm runtime`** en Linux/WSL (una sola herramienta, sin FNM) y **FNM + `npx get-pnpm`** en Windows.
 
 ---
 
 ## 📑 Índice
 
-- [1. Instalación en Linux (WSL)](#1-instalación-en-linux-wsl)
+- [1. Instalación en Linux (WSL y Servidores)](#1-instalación-en-linux-wsl-y-servidores)
 - [2. Instalación en Windows](#2-instalación-en-windows)
 - [3. Actualización de Node.js](#3-actualización-de-nodejs)
 - [4. Actualización de PNPM](#4-actualización-de-pnpm)
 
 ---
 
-## 1. Instalación en Linux (WSL)
+## 1. Instalación en Linux (WSL y Servidores)
 
-### Instalar Node.js LTS con FNM (Linux)
-
-```bash
-# Instala curl y unzip requeridos por el instalador de FNM
-sudo apt install -y curl unzip
-
-# Instala FNM (Node.js recomienda FNM como gestor de versiones)
-curl -fsSL https://fnm.vercel.app/install | bash
-
-# Cargar fnm en la terminal actual
-source ~/.bashrc
-
-# Instalar y activar la última versión LTS (v26.x.x)
-fnm install --use 26
-```
-
-### Instalar PNPM (Linux)
+### Instalar PNPM 12 y Node.js LTS con `pnpm runtime`
 
 ```bash
-# Instalar PNPM con el script standalone oficial (no requiere Node.js)
-curl -fsSL https://get.pnpm.io/install.sh | sh -
+# Instalar curl si no está presente
+sudo apt install -y curl
 
-# Recargar la terminal para aplicar el PATH de PNPM
+# Instalar PNPM 12 con el script standalone oficial (no requiere Node.js)
+curl -fsSL https://get.pnpm.io | sh -
+
+# Recargar la terminal para aplicar PNPM_HOME y PATH
 source ~/.bashrc
+
+# Instalar Node.js 26 LTS globalmente gestionado por PNPM
+pnpm runtime set node 26 -g
+
+# Opcional: instalar npm y npx (pnpm runtime solo instala el binario node)
+pnpm add -g npm
 
 # Verificar las versiones
+pnpm --version   # 12.x.x
 node --version   # v26.x.x  (LTS activa)
 npm --version    # 11.x.x
-pnpm --version   # 12.x.x
 ```
 
+> [!TIP]
+> Desde **pnpm 12.7+**, el comando `node` gestionado por `pnpm runtime` es _project-aware_: detecta automáticamente `devEngines.runtime` en `package.json`, `.node-version` y `.nvmrc` sin hooks en `.bashrc`, y mantiene una ruta fija en `~/.local/share/pnpm/bin/node` (ideal para **PM2** y **Systemd**). También permite instalar `deno` o `bun` con `pnpm runtime set <runtime> <version> -g`.
 > [!WARNING]
-> No instales PNPM con **Corepack**: Node.js dejó de distribuirlo desde la v25 y PNPM lo desaconseja. Usa el script standalone (Linux) o `npm`/`npx get-pnpm` (Windows).
+> No instales PNPM con **Corepack**: Node.js dejó de distribuirlo desde la v25 y PNPM lo desaconseja. Usa el script standalone en Linux/WSL o `npx get-pnpm` en Windows.
 
 ---
 
 ## 2. Instalación en Windows
 
-Ejecutar en **PowerShell**.
+Ejecutar en **PowerShell**. En Windows se usa **FNM + `npx get-pnpm`** porque es el método recomendado oficialmente por PNPM para evitar bloqueos de Windows Defender con el instalador de PowerShell.
 
 ### Instalar Node.js LTS con FNM (Windows)
 
@@ -71,25 +66,43 @@ fnm install --use 26
 ### Instalar PNPM (Windows)
 
 ```powershell
-# En Windows PNPM recomienda npm por el bloqueo de Windows Defender
-npm install -g pnpm@latest
+# Recomendado oficial en Windows (instala el binario standalone en PNPM_HOME; requiere Node.js 22.13+)
+npx get-pnpm
 
-# Verificar las versiones
+# Verificar las versiones (abrir una nueva terminal para aplicar el PATH de PNPM)
 node --version   # v26.x.x  (LTS activa)
 npm --version    # 11.x.x
 pnpm --version   # 12.x.x
 ```
 
 > [!NOTE]
-> El script standalone de PNPM puede ser bloqueado por Windows Defender, por eso la doc oficial recomienda `npm`. Alternativa: `npx get-pnpm` (requiere Node.js 22.13+).
+> `npx get-pnpm` instala el binario nativo independiente en `PNPM_HOME`, por lo que no se pierde al cambiar o actualizar de versión de Node.js con FNM. Si prefieres otras opciones: `npm install -g pnpm@latest` (Node.js 18+) o el script de PowerShell `irm https://get.pnpm.io/ps1 | iex` (puede ser bloqueado por Windows Defender).
 
 ---
 
 ## 3. Actualización de Node.js
 
-FNM no actualiza una versión in situ: instala la nueva y luego la fijas como predeterminada.
+### En Linux / WSL (`pnpm runtime`)
 
 ```bash
+# Actualizar el Node.js global a la última versión LTS disponible
+pnpm runtime set node lts -g
+
+# O fijar una versión mayor específica
+pnpm runtime set node 26 -g
+
+# Opcional: desvincular el Node.js global gestionado por PNPM
+pnpm runtime unset node -g
+```
+
+> [!NOTE]
+> `pnpm runtime` descarga y enlaza la versión activa dentro de `~/.local/share/pnpm/bin/node`. Los archivos antiguos en el store se limpian con `pnpm store prune`.
+
+### En Windows (FNM)
+
+FNM no actualiza una versión in situ: instala la nueva y luego la fijas como predeterminada.
+
+```powershell
 # Instalar la última versión LTS (se suma a las ya instaladas)
 fnm install --lts
 
@@ -105,8 +118,6 @@ fnm uninstall <version>
 
 > [!TIP]
 > `fnm install --lts` crea el alias `lts-latest`; fijarlo con `fnm default` deja las nuevas terminales en la LTS más reciente. Para la última versión (no LTS) usa `fnm install --latest` (alias `latest`).
->
-> En servicios de **Systemd** o **PM2** en servidores Linux, apunta al enlace simbólico estable `~/.local/share/fnm/aliases/default/bin/node` en lugar de la ruta temporal `fnm_multishells` devuelta por `which node`.
 
 ---
 
@@ -123,7 +134,7 @@ pnpm self-update 12.6.5
 ```
 
 > [!NOTE]
-> `pnpm self-update` instala la versión resuelta en `PNPM_HOME` y la deja como binario activo. Sin argumento sube a `latest` y nunca degrada.
+> `pnpm self-update` instala la versión resuelta en `PNPM_HOME` y la deja como binario activo (requiere pnpm v11.10.0+ para actualizar directo a v12). Sin argumento sube a `latest` y nunca degrada. Dentro de un proyecto con el campo `packageManager` en `package.json`, solo actualiza ese pin en lugar de la instalación global.
 
 ---
 

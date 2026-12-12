@@ -1,6 +1,6 @@
 # 🚀 Instalación desde Cero · Windows 11 + WSL2 Ubuntu 26.04 LTS
 
-> Guía lineal para aprovisionar un equipo de desarrollo completo desde cero: fuentes, WSL2 con red mirrored, Ubuntu 26.04 LTS, Git/GitHub CLI, FNM + Node.js 26 LTS + PNPM 12, Podman 5 rootless, servicios locales y Zed.
+> Guía lineal para aprovisionar un equipo de desarrollo completo desde cero: fuentes, WSL2 con red mirrored, Ubuntu 26.04 LTS, Git/GitHub CLI, PNPM 12 + Node.js 26 LTS, Podman 5 rootless, servicios locales y Zed.
 
 ---
 
@@ -12,7 +12,7 @@
 | 1 | [⚙️ Plataforma WSL2 y Red](#paso-1-plataforma-wsl2-y-red) |
 | 2 | [🐧 Ubuntu 26.04 LTS en WSL2](#paso-2-ubuntu-2604-lts-en-wsl2) |
 | 3 | [🐙 GitHub, Git y dotfiles](#paso-3-github-git-y-dotfiles) |
-| 4 | [🟢 Node.js LTS (FNM) y PNPM](#paso-4-nodejs-lts-fnm-y-pnpm) |
+| 4 | [🟢 PNPM 12 y Node.js 26 LTS](#paso-4-pnpm-12-y-nodejs-26-lts) |
 | 5 | [🦭 Podman Rootless](#paso-5-podman-rootless) |
 | 6 | [🗄️ Servicios de Desarrollo Local](#paso-6-servicios-de-desarrollo-local) |
 | 7 | [🟦 Instalar y Configurar Zed](#paso-7-instalar-y-configurar-zed) |
@@ -133,27 +133,28 @@ gh repo clone kyozApp/dotfiles
 
 ---
 
-## Paso 4: Node.js LTS (FNM) y PNPM
+## Paso 4: PNPM 12 y Node.js 26 LTS
 
 ```bash
-# Instalar prerrequisitos oficiales de FNM (curl y unzip)
-sudo apt install -y curl unzip
+# Instalar curl si no está disponible
+sudo apt install -y curl
 
-# Instalar FNM y activar Node.js 26 LTS
-curl -fsSL https://fnm.vercel.app/install | bash
+# Instalar PNPM 12 standalone (binario nativo, no requiere Node.js)
+curl -fsSL https://get.pnpm.io | sh -
 source ~/.bashrc
-fnm install --use 26
 
-# Instalar PNPM v12 standalone
-curl -fsSL https://get.pnpm.io/install.sh | sh -
-source ~/.bashrc
+# Instalar Node.js 26 LTS globalmente gestionado por PNPM
+pnpm runtime set node 26 -g
+
+# Opcional: instalar npm y npx para herramientas externas o CLIs que los requieran
+pnpm add -g npm
 
 # Verificar versiones
-node --version && npm --version && pnpm --version
+pnpm --version && node --version && npm --version
 ```
 
-> [!WARNING]
-> No instales PNPM con **Corepack** (removido desde Node 25). Para instalación en Windows y actualización de versiones consulta [comandos/node.md](comandos/node.md).
+> [!TIP]
+> Desde **pnpm 12.7+**, el shim global de `node` detecta automáticamente la versión definida en `devEngines.runtime`, `.node-version` o `.nvmrc` sin hooks en `.bashrc` ni gestores adicionales. No instales PNPM con **Corepack** (removido desde Node 25). Para instalación en Windows (con FNM) y actualización de versiones consulta [comandos/node.md](comandos/node.md).
 
 ---
 
@@ -225,7 +226,7 @@ PostgreSQL queda disponible en `localhost:5432` (usuario `dev_user`, contenedor 
 
 ```bash
 wslinfo --networking-mode
-node --version && pnpm --version && fnm --version
+pnpm --version && node --version && npm --version
 podman --version && podman ps
 git --version && gh auth status
 ```

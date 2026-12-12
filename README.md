@@ -2,8 +2,8 @@
 
 > Entorno de desarrollo moderno, configuraciones listas para copiar y catálogo personal de comandos operativos.
 >
-> **Stack:** WSL2 Mirrored · Ubuntu 26.04 LTS · FNM + Node.js 26 LTS + PNPM 12 · Podman 5 Rootless · PostgreSQL 18 · Prisma 8 · Zed  
-> **Última actualización:** 11/12/2026
+> **Stack:** WSL2 Mirrored · Ubuntu 26.04 LTS · PNPM 12 + Node.js 26 LTS · Podman 5 Rootless · PostgreSQL 18 · Prisma 8 · Zed  
+> **Última actualización:** 12/12/2026
 
 ---
 
@@ -35,7 +35,7 @@
 | [🟠 Ubuntu 26 en WSL2](comandos/ubuntu-26.md)                      | Limpieza `apt`, `wsl.conf`, `systemd`, monitoreo de puertos y llaves SSH       |
 | [🔑 Acceso SSH a WSL2 en Red Local](comandos/ssh-wsl-red-local.md) | OpenSSH con puerto dedicado, firewall de Windows y transferencia `scp`/`rsync` |
 | [🐙 Git y GitHub CLI](comandos/git.md)                             | Configuración global, repositorios con `gh`, flujo `main`/ramas y `stash`      |
-| [🟢 Node.js (FNM, Node 26 y PNPM 12)](comandos/node.md)            | Instalación y actualización en Linux/WSL y Windows                             |
+| [🟢 Node.js y PNPM 12](comandos/node.md)                           | PNPM 12 + Node 26 LTS en Linux/WSL (`pnpm runtime`) y Windows (FNM)            |
 | [🦭 Podman y Podman Compose](comandos/podman.md)                   | Rootless, `linger`, `containers.conf`, contenedores, imágenes y volúmenes      |
 
 ### Desarrollo, Datos y Despliegue VPS
